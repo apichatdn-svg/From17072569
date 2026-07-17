@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบฟอร์มเก็บข้อมูลนักเรียน</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#dbeafe,#eff6ff);
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0f4c81;
+    margin-bottom:30px;
+}
+
+fieldset{
+    border:2px solid #90caf9;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:25px;
+}
+
+legend{
+    color:#1565c0;
+    font-size:20px;
+    font-weight:bold;
+    padding:0 10px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+}
+
+.form-group{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+    padding:12px;
+    border:1px solid #bbb;
+    border-radius:10px;
+    font-size:15px;
+    transition:.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#2196f3;
+    box-shadow:0 0 10px rgba(33,150,243,.3);
+}
+
+textarea{
+    resize:vertical;
+}
+
+.checkbox-group,
+.radio-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:8px;
+}
+
+.checkbox-group label,
+.radio-group label{
+    font-weight:normal;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:25px;
+}
+
+button{
+    padding:14px 35px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit{
+    background:#2196f3;
+    color:white;
+}
+
+.submit:hover{
+    background:#1565c0;
+}
+
+.reset{
+    background:#90a4ae;
+    color:white;
+}
+
+.reset:hover{
+    background:#607d8b;
+}
+
+.footer-check{
+    margin-top:20px;
+}
+
+input[type=color]{
+    height:50px;
+}
+
+@media(max-width:768px){
+
+body{
+    padding:15px;
+}
+
+.container{
+    padding:20px;
+}
+
+.row{
+    flex-direction:column;
+}
+
+button{
+    width:100%;
+    margin:8px 0;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📘 แบบฟอร์มเก็บข้อมูลนักเรียน</h1>
+
+<form>
+
+<!-- ข้อมูลส่วนตัว -->
+<fieldset>
+
+<legend>1. ข้อมูลส่วนตัว</legend>
+
+<div class="row">
+
+<div class="form-group">
+<label>คำนำหน้า</label>
+<select required>
+<option value="">--เลือก--</option>
+<option>เด็กชาย</option>
+<option>เด็กหญิง</option>
+<option>นาย</option>
+<option>นางสาว</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>ชื่อ-นามสกุล</label>
+<input type="text" required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>ชื่อเล่น</label>
+<input type="text">
+</div>
+
+<div class="form-group">
+<label>เลขประจำตัวนักเรียน</label>
+<input type="text">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>วันเดือนปีเกิด</label>
+<input type="date">
+</div>
+
+<div class="form-group">
+<label>อายุ</label>
+<input type="number" min="1" max="100">
+</div>
+
+</div>
+
+</fieldset>
+
+<!-- ติดต่อ -->
+
+<fieldset>
+
+<legend>2. ข้อมูลการติดต่อ</legend>
+
+<div class="row">
+
+<div class="form-group">
+<label>อีเมล</label>
+<input type="email">
+</div>
+
+<div class="form-group">
+<label>เบอร์โทรศัพท์</label>
+<input type="tel" placeholder="08xxxxxxxx">
+</div>
+
+</div>
+
+<div class="form-group">
+<label>ที่อยู่</label>
+<textarea rows="4"></textarea>
+</div>
+
+</fieldset>
+
+<!-- ส่วนบุคคล -->
+
+<fieldset>
+
+<legend>3. ข้อมูลส่วนบุคคล</legend>
+
+<div class="form-group">
+
+<label>เพศ</label>
+
+<div class="radio-group">
+
+<label><input type="radio" name="gender"> ชาย</label>
+
+<label><input type="radio" name="gender"> หญิง</label>
+
+<label><input type="radio" name="gender"> อื่น ๆ</label>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>ศาสนา</label>
+<select>
+<option>พุทธ</option>
+<option>คริสต์</option>
+<option>อิสลาม</option>
+<option>ฮินดู</option>
+<option>อื่น ๆ</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>จังหวัด</label>
+<input type="text">
+</div>
+
+<div class="form-group">
+<label>กรุ๊ปเลือด</label>
+<select>
+<option>A</option>
+<option>B</option>
+<option>AB</option>
+<option>O</option>
+</select>
+</div>
+
+</div>
+
+</fieldset>
+
+<!-- ความสนใจ -->
+
+<fieldset>
+
+<legend>4. ความสนใจ</legend>
+
+<label>งานอดิเรก</label>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox"> อ่านหนังสือ</label>
+
+<label><input type="checkbox"> เล่นเกม</label>
+
+<label><input type="checkbox"> กีฬา</label>
+
+<label><input type="checkbox"> ฟังเพลง</label>
+
+<label><input type="checkbox"> เขียนโปรแกรม</label>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="form-group">
+<label>สีที่ชอบ</label>
+<input type="color">
+</div>
+
+<div class="form-group">
+<label>เว็บไซต์ที่ชอบ</label>
+<input type="url" placeholder="https://example.com"&gt;
+</div>
+
+</div>
+
+</fieldset>
+
+<!-- การศึกษา -->
+
+<fieldset>
+
+<legend>5. ข้อมูลการศึกษา</legend>
+
+<div class="row">
+
+<div class="form-group">
+<label>ระดับชั้น</label>
+<select>
+<option>ม.1</option>
+<option>ม.2</option>
+<option selected>ม.3</option>
+<option>ม.4</option>
+<option>ม.5</option>
+<option>ม.6</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>ห้องเรียน</label>
+<input type="text">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>แผนการเรียน</label>
+<select>
+<option>วิทย์-คณิต</option>
+<option>ศิลป์-ภาษา</option>
+<option>ทั่วไป</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>เกรดเฉลี่ย</label>
+<input type="number" min="0" max="4" step="0.01">
+</div>
+
+</div>
+
+</fieldset>
+
+<!-- อัปโหลด -->
+
+<fieldset>
+
+<legend>6. การอัปโหลดไฟล์</legend>
+
+<div class="row">
+
+<div class="form-group">
+<label>รูปภาพประจำตัว</label>
+<input type="file" accept="image/*">
+</div>
+
+<div class="form-group">
+<label>เอกสารเพิ่มเติม</label>
+<input type="file">
+</div>
+
+</div>
+
+</fieldset>
+
+<!-- ความคิดเห็น -->
+
+<fieldset>
+
+<legend>7. ความคิดเห็นเพิ่มเติม</legend>
+
+<textarea rows="6" placeholder="กรอกความคิดเห็นเพิ่มเติม..."></textarea>
+
+</fieldset>
+
+<!-- ยืนยัน -->
+
+<fieldset>
+
+<legend>8. ยืนยันข้อมูล</legend>
+
+<div class="footer-check">
+
+<label>
+
+<input type="checkbox" required>
+
+ข้าพเจ้ายอมรับเงื่อนไขการใช้งาน และรับรองว่าข้อมูลที่กรอกเป็นความจริง
+
+</label>
+
+</div>
+
+<div class="buttons">
+
+<button class="submit" type="submit">
+ส่งข้อมูล
+</button>
+
+<button class="reset" type="reset">
+ล้างข้อมูล
+</button>
+
+</div>
+
+</fieldset>
+
+</form>
+
+</div>
+
+</body>
+</html>
